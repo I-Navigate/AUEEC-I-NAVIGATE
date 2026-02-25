@@ -1,0 +1,452 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Loading Screen */
+.loading {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #007BFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeOut 1s ease forwards;
+    animation-delay: 3s;
+    z-index: 9999;
+}
+
+.spinning {
+    width: 50px;
+    height: 50px;
+    border: 5px solid #555;
+    border-top: 5px solid #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+/* BAGO - Light Blue Background */
+body {
+    background: linear-gradient(rgba(173, 216, 230, 0.85), rgba(173, 216, 230, 0.85)),
+                url('Arellano-Background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0; 
+    padding: 0; 
+    min-height: 100vh;
+}
+
+/* Navigation Bar */
+nav.navigation {
+    width: 100%;
+    height: 85px;
+    background-color: rgb(15, 15, 205);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.image-logo {
+    height: 70px;
+    width: 70px;
+    margin-right: 20px;
+}
+
+.campus h5 {
+    font-size: 26px;
+    font-family: Arial, Helvetica, sans-serif;
+    margin-left: 10px;
+    animation: fadeInDown 2s ease-out;
+}
+
+.logo-link {
+    font-size: 36px;
+    font-weight: bold;
+    font-family: serif;
+    animation: fadeInUp 2s ease-out;
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s ease;
+    margin-left: 75vh;
+}
+
+.logo-link:hover {
+    color: #99cbee;
+}
+
+/* Hamburger Icon */
+.hamburger {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 10px;
+    z-index: 1000;
+    position: absolute;
+    right: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: #ffffff;
+    margin: 3px 0;
+    transition: 0.3s;
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 999;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    padding-top: 80px;
+    overflow-y: auto;
+}
+
+.mobile-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.mobile-menu li {
+    margin: 12px 0;
+}
+
+.mobile-menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    transition: 0.3s;
+    display: block;
+    padding: 10px 20px;
+}
+
+.mobile-menu a:hover {
+    color: #99cbee;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Close Button */
+.close-btn {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.close-btn:hover {
+    color: #99cbee;
+}
+
+/* Menu Divider */
+.menu-divider {
+    height: 1px;
+    background-color: rgba(255, 255, 255, 0.3);
+    margin: 15px 40px;
+}
+
+/* Menu Header */
+.menu-header {
+    color: #99cbee;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 15px 0 10px 0;
+    text-align: center;
+}
+
+/* Animation para sa hamburger */
+.hamburger.active .bar:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+}
+
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .bar:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+}
+
+/* Main Layout */
+.main-content {
+    min-height: 100vh;
+    background: transparent;
+    padding-top: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Aligned AU Info Container */
+.au-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+}
+
+.au-info {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin: 20px auto;
+    width: 100%;
+}
+
+/* Individual AU Sections - TRANSPARENT */
+.AU-Hymn {
+    width: 48%;
+    min-height: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    font-size: 16px;
+    color: #333;
+    line-height: 1.4;
+    margin: 20px auto;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+.AU-Vision {
+    width: 48%;
+    min-height: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    font-size: 16px;
+    color: #333;
+    line-height: 1.4;
+    margin: 20px auto;
+    text-align: center;
+    backdrop-filter: blur(5px);
+}
+
+/* Headers */
+.AU-Hymn h1, .AU-Vision h1 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #1a1a6e;
+    border-bottom: 2px solid #007BFF;
+    padding-bottom: 10px;
+}
+
+.AU-Hymn p, .AU-Vision p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+/* Animations */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    nav.navigation {
+        height: 70px;
+        padding: 0 20px;
+    }
+    
+    .image-logo {
+        height: 50px;
+        width: 50px;
+        margin-right: 10px;
+    }
+    
+    .campus h5 {
+        font-size: 14px;
+        margin-left: 5px;
+    }
+    
+    .logo-link {
+        font-size: 22px;
+        margin-left: auto;
+        margin-right: 60px;
+    }
+    
+    .hamburger {
+        right: 15px;
+    }
+    
+    .hamburger .bar {
+        width: 22px;
+        height: 2px;
+    }
+    
+    .main-content {
+        padding-top: 90px;
+        padding-bottom: 40px;
+    }
+    
+    .au-info {
+        flex-direction: column;
+        gap: 20px;
+        width: 95%;
+        margin: 10px auto;
+    }
+    
+    .AU-Hymn, .AU-Vision {
+        width: 100%;
+        font-size: 14px;
+        padding: 15px;
+        margin: 10px 0;
+    }
+    
+    .AU-Hymn h1, .AU-Vision h1 {
+        font-size: 18px;
+    }
+    
+    .AU-Hymn p, .AU-Vision p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+    
+    .mobile-menu {
+        padding-top: 70px;
+    }
+    
+    .mobile-menu a {
+        font-size: 18px;
+        padding: 12px 15px;
+    }
+    
+    .menu-header {
+        font-size: 12px;
+        padding: 12px 0 8px 0;
+    }
+    
+    .menu-divider {
+        margin: 12px 30px;
+    }
+    
+    .close-btn {
+        top: 20px;
+        right: 20px;
+        font-size: 35px;
+    }
+}
+
+/* Small Mobile Devices */
+@media (max-width: 480px) {
+    nav.navigation {
+        height: 60px;
+        padding: 0 15px;
+    }
+    
+    .image-logo {
+        height: 40px;
+        width: 40px;
+        margin-right: 8px;
+    }
+    
+    .campus h5 {
+        font-size: 11px;
+    }
+    
+    .logo-link {
+        font-size: 18px;
+        margin-left: auto;
+        margin-right: 50px;
+    }
+    
+    .hamburger {
+        right: 10px;
+        padding: 5px;
+    }
+    
+    .hamburger .bar {
+        width: 20px;
+        height: 2px;
+        margin: 2px 0;
+    }
+    
+    .main-content {
+        padding-top: 80px;
+    }
+    
+    .au-container {
+        padding: 0 10px;
+    }
+    
+    .au-info {
+        width: 100%;
+    }
+    
+    .AU-Hymn, .AU-Vision {
+        padding: 12px;
+        font-size: 12px;
+    }
+    
+    .AU-Hymn h1, .AU-Vision h1 {
+        font-size: 16px;
+        margin-bottom: 10px;
+        padding-bottom: 8px;
+    }
+    
+    .AU-Hymn p, .AU-Vision p {
+        font-size: 12px;
+    }
+    
+    .mobile-menu a {
+        font-size: 16px;
+        padding: 10px;
+    }
+    
+    .menu-header {
+        font-size: 11px;
+    }
+    
+    .close-btn {
+        top: 18px;
+        right: 15px;
+        font-size: 30px;
+    }
+}
